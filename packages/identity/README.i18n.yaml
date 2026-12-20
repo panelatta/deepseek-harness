@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/identity/README.md
 /:
-  en: af129300f17f72a8
-  zh: 06c9861653665d2e
+  en: 61790984f8c1c5a8
+  zh: 65e1e4ed3981355a
 /identity-shared-identity:
   en: 152b64184497a129
   zh: 2b1c2bd8facbd698
 /identity-shared-identity/summary:
-  en: 48291c4db327f787
-  zh: 8bb8e7790fb93dad
+  en: ee8290ba7b8f731a
+  zh: 90762ce25d0fd588
 /identity-shared-identity/table-of-contents:
   en: 09848f4d056e4fc1
   zh: 8df6139cff0288f6
 /identity-shared-identity/packages:
-  en: bef88ced81f6d23d
-  zh: 654c9e6977ba5052
+  en: e1bfd0060710f14b
+  zh: 696e35453a272426
 /identity-shared-identity/related-documentation:
   en: 1a83b471bac505db
   zh: 5cdd074f6e4861f3

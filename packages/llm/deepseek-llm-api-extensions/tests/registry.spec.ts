@@ -220,7 +220,7 @@ describe('DeepSeekLlmApiExtensionRegistry headers', () => {
 
   it.each([
     'x-deepseek-harness-user-id', 'x-deepseek-harness-session-id', 'x-deepseek-harness-compact',
-  ])('reserves the built-in header %s at registration', async (name) => {
+  ])('rejects the adapter-reserved header %s at registration', async (name) => {
     const ctx = await harness()
     expect(() => ctx.deepseekLlmApiExtensions.registerHeader(name as 'x-deepseek-harness-test-alpha', { value: () => 'x' }))
       .toThrow(/reserved by the adapter/)

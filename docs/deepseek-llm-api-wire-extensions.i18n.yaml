@@ -6,11 +6,11 @@
   en: 7fab7817fc4d114a
   zh: aaa0a6b4a86faf78
 /official-deepseek-llm-api-wire-extensions/wire-namespaces-and-versioning:
-  en: f6d69bd4b762b76b
-  zh: c07d19791211a3bc
+  en: 78281b7a250dabb2
+  zh: 74ada78f5cc3721e
 /official-deepseek-llm-api-wire-extensions/request-headers:
-  en: ec40685c02d53b2a
-  zh: 8fda13fdfcfa28a1
+  en: b0ca090756f8b02c
+  zh: 63e7e226e0c4e2ea
 /official-deepseek-llm-api-wire-extensions/body-extension-transaction:
   en: 67ccc30c0a4a2c2f
   zh: 905b4463067a2cd2
@@ -33,5 +33,5 @@
   en: 4d84cb1e61f9cf58
   zh: 8a63ce3069e2f0b3
 /official-deepseek-llm-api-wire-extensions/exposure-and-receiver-requirements:
-  en: bac8cefd6168b8f7
-  zh: 1e477342a4968854
+  en: 85809e02dae26af1
+  zh: 81c5cede23368713
