@@ -11,6 +11,16 @@ function origin(value, name) {
 }
 
 /**
+ * Name the mandatory-update origin settings that hold a value, so an unsigned build can report the ones it leaves unused.
+ * @param {NodeJS.ProcessEnv} environment File-owned release settings.
+ * @returns {string[]} Setting names, test before production.
+ */
+export function configuredDesktopPolicyOrigins(environment) {
+  return ['DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN', 'DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN']
+    .filter(name => environment[name]?.trim())
+}
+
+/**
  * Resolve mandatory policy metadata before preparing artifacts or accessing signing hardware.
  * @param {NodeJS.ProcessEnv} environment File-owned release settings; the unselected origin is not required.
  * @returns {{ origin: string, allowedPageOrigins: string[], authentication: 'anonymous' | 'feishu-test', [key: string]: unknown }} Selected policy.

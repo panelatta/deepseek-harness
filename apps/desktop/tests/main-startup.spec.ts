@@ -1047,6 +1047,21 @@ describe('desktop main startup', () => {
       .not.toContain(en.policyLoginRequired)
   })
 
+  it('sends no policy request when the packaged manifest carries no mandatory-update policy', async () => {
+    const request = vi.fn<typeof fetch>()
+    vi.stubGlobal('fetch', request)
+    await readyForUpdate()
+    await vi.advanceTimersByTimeAsync(0)
+    harness.windows[0]!.emit('focus')
+    harness.powerMonitor.emit('resume')
+    const checkUpdates = applicationMenuItems().find(item => item.label === en.checkUpdatesMenu)!.click as () => void
+    checkUpdates()
+    // Longer than the default policy interval with its jitter.
+    await vi.advanceTimersByTimeAsync(900_000)
+    expect(harness.updateCheck).toHaveBeenCalledWith(true)
+    expect(request).not.toHaveBeenCalled()
+  })
+
   it.each([false, true])('retains anonymous production checks with popup permission %s', async (allow) => {
     configureTestAuthPopup(allow)
     harness.embeddedPolicy = { origin: 'https://policy.example.com', authentication: 'anonymous',

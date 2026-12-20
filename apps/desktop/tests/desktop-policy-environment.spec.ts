@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { resolveDesktopPolicyEnvironment } from '../scripts/desktop-policy-environment.mjs'
+import { configuredDesktopPolicyOrigins, resolveDesktopPolicyEnvironment } from '../scripts/desktop-policy-environment.mjs'
 import { validateDesktopPackageEnvironment } from '../scripts/desktop-package-environment.mjs'
 import { resolveDesktopPolicyConfig } from '../src/mandatory-update-policy.ts'
 
@@ -47,9 +47,9 @@ it('rejects login origins in production', () => {
     .toThrow('must not configure allowedAuthOrigins')
 })
 
-it.each([{ unsigned: true }, { prepareOnly: true }, {}])('requires policy outside local macOS builds in %j', (options) => {
+it.each([{ unsigned: true }, { prepareOnly: true }, {}])('requires policy outside unsigned builds in %j', (options) => {
   for (const platform of ['win32', 'darwin'] as const) {
-    if (platform === 'darwin' && options.unsigned) {
+    if (options.unsigned) {
       expect(() => { validateDesktopPackageEnvironment({ DSH_DESKTOP_APP_ID: 'com.example.test' }, { platform, arch: 'x64' }, options) })
         .not.toThrow()
       continue
@@ -57,4 +57,13 @@ it.each([{ unsigned: true }, { prepareOnly: true }, {}])('requires policy outsid
     expect(() => { validateDesktopPackageEnvironment({ DSH_DESKTOP_APP_ID: 'com.example.test' }, { platform, arch: 'x64' }, options) })
       .toThrow('DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN')
   }
+})
+
+it('names only the mandatory-update origins that hold a value', () => {
+  expect(configuredDesktopPolicyOrigins({ ...auth })).toEqual([])
+  expect(configuredDesktopPolicyOrigins({ DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: '', DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: ' ' })).toEqual([])
+  expect(configuredDesktopPolicyOrigins({ DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: origins.DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN }))
+    .toEqual(['DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN'])
+  expect(configuredDesktopPolicyOrigins(origins))
+    .toEqual(['DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN', 'DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN'])
 })

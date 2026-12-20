@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.3.0-rc.4/desktop-unsigned-windows-update-policy/guide.md
+/:
+  en: 41449a9e12ee1a8c
+  zh: 78419b8cf174710c
+/unsigned-windows-desktop-packages-embed-no-mandatory-update-policy:
+  en: afb06fa6b5af406f
+  zh: e029e174d14c294b
+/unsigned-windows-desktop-packages-embed-no-mandatory-update-policy/change:
+  en: f3fc0ea689bf2361
+  zh: 7d021dd273ebe8ef
+/unsigned-windows-desktop-packages-embed-no-mandatory-update-policy/migration:
+  en: ce9006aacaaa3610
+  zh: 53a1876156e5899f
