@@ -292,14 +292,17 @@ describe('optional bundles', () => {
 })
 
 describe('Desktop remote configuration delivery', () => {
-  it('enables the private row by default and omits it from the Web profile', () => {
+  it('ships the private row disabled and omits it from the Web profile', () => {
     expect(composeEntries(profileLayers('desktop')).find(row => row.id === 'remote-config'))
-      .toMatchObject({ name: '@deepseek-ai/dsh-remote-config', disabled: false })
+      .toMatchObject({ name: '@deepseek-ai/dsh-remote-config', disabled: true })
     expect(composeEntries(profileLayers('web')).some(row => row.id === 'remote-config')).toBe(false)
   })
-  it('allows a profile override to disable retrieval', () => {
-    const entries = composeEntries([...profileLayers('desktop'), [{ id: 'remote-config', disabled: true }]])
-    expect(entries.find(row => row.id === 'remote-config')?.disabled).toBe(true)
+  it('starts retrieval only for a profile override that sets disabled to false', () => {
+    const composed = (override: Pick<EntryOptions, 'disabled' | 'config'>) =>
+      composeEntries([...profileLayers('desktop'), [{ id: 'remote-config', ...override }]]).find(row => row.id === 'remote-config')
+    expect(composed({ disabled: false })?.disabled).toBe(false)
+    const endpoint = 'https://example.test/config'
+    expect(composed({ config: { endpoint } })).toMatchObject({ disabled: true, config: { endpoint } })
   })
   it('keeps the remote configuration package out of the npm CLI dependency closure', () => {
     const manifests = new Map(globSync(['packages/*/*/package.json', 'apps/*/package.json'], { cwd: root }).map((path) => {

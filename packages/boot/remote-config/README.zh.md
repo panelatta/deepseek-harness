@@ -22,7 +22,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用此包
 
-私有 Desktop Host bundle 在插件管理器中隐藏，并默认启用 `remote-config`。可以在 profile patch 中设置 `disabled: true` 停止获取配置。npm CLI 组合不包含此插件。自定义组合需要已配置存储后端的 `storageDomain`。
+默认不获取配置。私有 Desktop Host bundle 在插件管理器中隐藏，并以 `disabled: true` 插入 `remote-config`，因此 Desktop 不发送配置请求，也不提供 `ctx.remoteConfig`。要开始获取配置，在 profile patch（例如 `$DSH_HOME/profiles/desktop/cordis.patch.yml`）中把该行设置为 `disabled: false`；只提供 `config` 的 patch 不会启用该行。再次禁用该行会停止请求，[已保存的快照](#understand-the-implementation)仍保留在磁盘上。npm CLI 组合不包含此插件。自定义组合需要已配置存储后端的 `storageDomain`。
 
 仅固定配置接口携带身份请求头。`X-Harness-Anonymous-User-Id` 使用 Harness home 的匿名 UUID；账号资料 ID 可用时，`X-Harness-User-Hash` 使用其原始 UTF-8 字符串的 SHA-256 小写十六进制摘要。每次刷新重新读取身份，缺失字段直接省略。
 

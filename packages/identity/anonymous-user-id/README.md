@@ -33,7 +33,7 @@ Three things your installation produces carry the same id, so records line up ac
 
 - **Session telemetry** — your telemetry exports carry the id as the `user.id` resource attribute, so a collector can group an installation's records.
 - **Feedback** — each feedback acknowledgement names the anonymous installation that recorded it.
-- **Remote configuration** — on Desktop, each request to the configuration endpoint carries the id in the `X-Harness-Anonymous-User-Id` header.
+- **Remote configuration** — on Desktop, [retrieval](../../boot/remote-config/README.md#use-this-package) is off by default; once a profile patch enables it, each request to the configuration endpoint carries the id in the `X-Harness-Anonymous-User-Id` header.
 
 The DeepSeek adapter does not resolve the id or add it to a model request as a header. A `/feedback` acknowledgement contains the id and is recorded as a Session event, so a composition that uploads Session logs can still send it.
 
@@ -98,7 +98,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [dsh-home-paths](../../util/home-paths/README.md) — owns `$DSH_HOME` and `~/.dsh` resolution.
 - [dsh-session-telemetry-otel](../../session/session-telemetry-otel/README.md) — reports the id as the OTel Resource `user.id`.
 - [dsh-command-feedback](../../feedback/command-feedback/README.md) — embeds the id in the feedback acknowledgement.
-- [dsh-remote-config](../../boot/remote-config/README.md) — sends the id to the Desktop configuration endpoint.
+- [dsh-remote-config](../../boot/remote-config/README.md) — sends the id to the Desktop configuration endpoint once enabled.
 - [Session telemetry subsystem](../../../docs/subsystems/session-telemetry.md) — the telemetry seam and its backend contract.
 
 -----

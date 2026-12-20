@@ -33,7 +33,7 @@ DeepSeek Harness 为每个 harness home 使用一个匿名标识符，以关联�
 
 - **会话遥测**——你的遥测导出会以 `user.id` Resource 属性携带该 id，采集器因此可以按安装分组记录。
 - **反馈**——每条反馈确认都会标明记录该反馈的匿名安装。
-- **远程配置**——在 Desktop 上，发往配置端点的每个请求都会在 `X-Harness-Anonymous-User-Id` 标头中携带该 id。
+- **远程配置**——在 Desktop 上，[配置获取](../../boot/remote-config/README.zh.md#use-this-package)默认关闭；profile patch 启用后，发往配置端点的每个请求都会在 `X-Harness-Anonymous-User-Id` 标头中携带该 id。
 
 DeepSeek 适配器不解析该 id，也不会把它作为标头添加到模型请求上。`/feedback` 的确认文本包含该 id，并作为会话事件记录，因此上传会话日志的组合仍可能发送它。
 
@@ -98,7 +98,7 @@ const userId = getOrCreateAnonymousUserId() // stable for the process lifetime
 - [dsh-home-paths](../../util/home-paths/README.zh.md)——负责 `$DSH_HOME` 与 `~/.dsh` 的解析。
 - [dsh-session-telemetry-otel](../../session/session-telemetry-otel/README.zh.md)——将该 id 作为 OTel Resource `user.id` 上报。
 - [dsh-command-feedback](../../feedback/command-feedback/README.zh.md)——将 id 嵌入反馈确认。
-- [dsh-remote-config](../../boot/remote-config/README.zh.md)——把该 id 发送到 Desktop 的配置端点。
+- [dsh-remote-config](../../boot/remote-config/README.zh.md)——启用后把该 id 发送到 Desktop 的配置端点。
 - [会话遥测子系统](../../../docs/subsystems/session-telemetry.zh.md)——遥测 seam 及其后端约定。
 
 -----

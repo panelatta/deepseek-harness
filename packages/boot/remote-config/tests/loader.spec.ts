@@ -21,28 +21,48 @@ afterEach(async () => {
   vi.unstubAllGlobals()
 })
 
-async function boot(root: string, endpoint = 'https://example.test/config', withAccount = false) {
+/** The `disabled` value of the row that the Desktop Host bundle inserts. */
+async function shippedDisabled(): Promise<boolean> {
+  const shipped = load(await readFile(new URL('../../../../apps/desktop-host/cordis.patch.yml', import.meta.url), 'utf8')) as {
+    insert: { id: string; disabled: boolean }[]
+  }[]
+  const row = shipped.flatMap(patch => patch.insert).find(entry => entry.id === 'remote-config')
+  if (!row) throw new Error('Missing Desktop remote-config row')
+  return row.disabled
+}
+
+async function boot(root: string, endpoint = 'https://example.test/config', withAccount = false, disabled = false) {
   const ctx = new Context()
   contexts.push(ctx)
   ctx.baseUrl = pathToFileURL(root).href + '/'
   if (withAccount) ctx.provide('deepseekAccount', { getDeviceIdentity: async () => ({ userId: 'abc' }) })
   await ctx.plugin(Loader)
   Object.assign(ctx.loader.builtins, { include: Include, storage: Storage, json: StorageJson, domain: StorageDomain, config: RemoteConfig })
-  const shipped = load(await readFile(new URL('../../../../apps/desktop-host/cordis.patch.yml', import.meta.url), 'utf8')) as {
-    insert: { id: string; disabled: boolean }[]
-  }[]
-  const row = shipped.flatMap(patch => patch.insert).find(entry => entry.id === 'remote-config')
-  if (!row) throw new Error('Missing Desktop remote-config row')
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
     '- name: cordis:storage', '- name: cordis:json', '  config:', `    root: ${JSON.stringify(join(root, 'storages'))}`,
-    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', `  disabled: ${row.disabled}`,
+    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', `  disabled: ${disabled}`,
     '  config:', `    endpoint: ${endpoint}`, '',
   ].join('\n'))
   await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
   await ctx.loader.await()
   return ctx
 }
+
+it('sends no request while the row keeps the disabled value that the Desktop Host ships', async () => {
+  const shippedRoot = await mkdtemp(join(tmpdir(), 'dsh-remote-config-'))
+  const enabledRoot = await mkdtemp(join(tmpdir(), 'dsh-remote-config-'))
+  roots.push(shippedRoot, enabledRoot)
+  const fetcher = vi.fn(async (_url: string) => new Response('schema_version: 1\nrevision: shipped\nfeatures: {}'))
+  vi.stubGlobal('fetch', fetcher)
+  const shipped = await boot(shippedRoot, 'https://example.test/shipped', false, await shippedDisabled())
+  expect(shipped.get('remoteConfig')).toBeUndefined()
+  // The enabled row boots later, so once its request is recorded, a request from the earlier row would be recorded too.
+  const enabledEndpoint = 'https://example.test/enabled'
+  await boot(enabledRoot, enabledEndpoint)
+  await vi.waitFor(() => { expect(fetcher).toHaveBeenCalled() })
+  expect(fetcher.mock.calls.map(([url]) => url)).toEqual([enabledEndpoint])
+})
 
 it('loads through YAML, persists to the storage root and restores while offline after restart', async () => {
   const root = await mkdtemp(join(tmpdir(), 'dsh-remote-config-'))

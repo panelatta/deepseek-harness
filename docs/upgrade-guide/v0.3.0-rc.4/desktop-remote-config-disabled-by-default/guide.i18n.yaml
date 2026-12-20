@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.3.0-rc.4/desktop-remote-config-disabled-by-default/guide.md
+/:
+  en: 60fb759917119b39
+  zh: 961a9fb2a40b22fc
+/desktop-retrieves-remote-configuration-only-after-a-profile-patch-enables-it:
+  en: 882b1d727f0212b9
+  zh: 64003e4827190831
+/desktop-retrieves-remote-configuration-only-after-a-profile-patch-enables-it/change:
+  en: 6f01d8caa9f2cffa
+  zh: 9a2b404061c3b54c
+/desktop-retrieves-remote-configuration-only-after-a-profile-patch-enables-it/migration:
+  en: d3891e83cd3f7f59
+  zh: e068368b5e609a44

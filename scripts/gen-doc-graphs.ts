@@ -113,7 +113,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     title: 'Remote configuration',
     mode: 'core',
     consumers: [],
-    note: 'Retrieves and persists validated configuration by default on Desktop; consumers own the resulting product behavior.',
+    note: 'Retrieves and persists validated configuration once a Desktop profile patch enables it; consumers own the resulting product behavior.',
   },
   {
     key: 'remoteConnection',
